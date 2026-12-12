@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "workbuddy": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./workbuddy-server.mjs"],
+      "env": {},
+      "description": "WorkBuddy 账号、额度、模型开关、推理档位检测与每日签到。",
+      "timeout": 60000
+    }
+  }
+}
