@@ -28,6 +28,7 @@ const here = dirname(fileURLToPath(import.meta.url))
  * its own.
  */
 const PLUGIN_FILES = [
+  'README.md',
   '.minimax-plugin/plugin.json',
   'hooks/hooks.json',
   'hooks/register.tsx',
