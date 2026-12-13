@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "name": "workbuddy-connect",
+  "displayName": "WorkBuddy 连接器",
+  "version": "0.1.0",
+  "description": "在 MiniMax Code 里管理 WorkBuddy：账号与额度、模型开关、推理档位检测、每日自动签到。",
+  "author": "mcode-workbuddy-connect",
+  "icon": "icon.png",
+  "category": "Other",
+  "exampleQueries": [],
+  "apps": [],
+  "mcpServers": ["workbuddy.mcp.json"],
+  "skills": [],
+  "hooks": ["hooks/hooks.json"]
+}

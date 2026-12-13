@@ -17,7 +17,7 @@ import {
   realmOf,
   regionOf,
   withPromptCacheKey,
-} from '../extension/lib/protocol.mjs'
+} from '../model-access-extension/lib/protocol.mjs'
 
 describe('realm routing', () => {
   it('reads the realm off the login domain', () => {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { WorkBuddyLoginClient, normalizeLoginRegion, resolveLoginRegion } from '../extension/lib/login.mjs'
+import { WorkBuddyLoginClient, normalizeLoginRegion, resolveLoginRegion } from '../model-access-extension/lib/login.mjs'
 
 /** A response carrying one Set-Cookie header. */
 function withCookie(body, cookie, status = 200) {

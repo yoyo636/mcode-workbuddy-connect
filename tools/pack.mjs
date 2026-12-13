@@ -20,14 +20,32 @@ const here = dirname(fileURLToPath(import.meta.url))
  * `node tools/pack.mjs` packs both packages: the model access extension and
  * the MiniMax Code plugin. `node tools/pack.mjs <dir> <out.zip>` packs one.
  */
+/**
+ * What to pack.
+ *
+ * The plugin package is the repository root, so its zip takes only the files
+ * the plugin itself declares; the model access extension is a directory of
+ * its own.
+ */
+const PLUGIN_FILES = [
+  '.minimax-plugin/plugin.json',
+  'hooks/hooks.json',
+  'hooks/register.tsx',
+  'hooks/state.ts',
+  'icon.png',
+  'workbuddy-server.mjs',
+  'workbuddy.mcp.json',
+  ...readdirSync(join(here, '..', 'lib')).filter(name => name.endsWith('.mjs')).map(name => `lib/${name}`),
+]
+
 const packages = [
-  { dir: 'extension', out: 'mcode-workbuddy-connect.zip' },
-  { dir: 'plugin', out: 'mcode-workbuddy-connect-plugin.zip' },
+  { dir: 'model-access-extension', out: 'mcode-workbuddy-connect.zip', include: undefined },
+  { dir: '.', out: 'mcode-workbuddy-connect-plugin.zip', include: PLUGIN_FILES },
 ]
 
 const chosen = process.argv[2] === undefined
   ? packages
-  : [{ dir: process.argv[2], out: process.argv[3] ?? `${process.argv[2]}.zip` }]
+  : [{ dir: process.argv[2], out: process.argv[3] ?? `${process.argv[2]}.zip`, include: undefined }]
 
 /** Every file under a directory, relative to it. */
 function walk(root, dir = root) {
@@ -65,14 +83,14 @@ function dosTime(date) {
 }
 
 /** Write one zip of one directory. */
-function pack(packageDir, target) {
+function pack(packageDir, target, include) {
 const now = new Date()
 const { time, day } = dosTime(now)
 const locals = []
 const centrals = []
 let offset = 0
 
-for (const name of walk(packageDir)) {
+for (const name of include === undefined ? walk(packageDir) : include) {
   const content = readFileSync(join(packageDir, name))
   const compressed = deflateRawSync(content, { level: 9 })
   const crc = crc32(content)
@@ -131,5 +149,5 @@ console.log(`wrote ${target}`)
 }
 
 for (const item of chosen) {
-  pack(join(here, '..', item.dir), join(here, '..', item.out))
+  pack(join(here, '..', item.dir), join(here, '..', item.out), item.include)
 }

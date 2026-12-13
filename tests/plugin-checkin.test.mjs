@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { WorkBuddyCheckInService, getUtc8DateString, isDue } from '../plugin/lib/checkin.mjs'
-import { probeModel } from '../plugin/lib/probe.mjs'
+import { WorkBuddyCheckInService, getUtc8DateString, isDue } from '../lib/checkin.mjs'
+import { probeModel } from '../lib/probe.mjs'
 
 const credential = {
   accessToken: 'token-123',

@@ -37,8 +37,8 @@ globalThis.fetch = async (url) => {
   return new Response(JSON.stringify({ code: 404, msg: 'no route' }), { status: 404 })
 }
 
-const store = await import('../plugin/lib/store.mjs')
-const extension = (await import('../extension/index.mjs')).default
+const store = await import('../lib/store.mjs')
+const extension = (await import('../model-access-extension/index.mjs')).default
 
 const credential = {
   accessToken: 'a',

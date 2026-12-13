@@ -8,7 +8,7 @@ import { after, before, describe, it } from 'node:test'
 const home = mkdtempSync(join(tmpdir(), 'workbuddy-store-'))
 process.env['WORKBUDDY_CONNECT_HOME'] = home
 
-const store = await import('../plugin/lib/store.mjs')
+const store = await import('../lib/store.mjs')
 
 after(() => {
   rmSync(home, { recursive: true, force: true })

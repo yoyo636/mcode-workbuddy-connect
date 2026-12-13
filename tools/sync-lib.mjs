@@ -14,8 +14,8 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const source = join(here, '..', 'extension', 'lib')
-const target = join(here, '..', 'plugin', 'lib')
+const source = join(here, '..', 'model-access-extension', 'lib')
+const target = join(here, '..', 'lib')
 
 mkdirSync(target, { recursive: true })
 const copied = []

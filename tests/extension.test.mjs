@@ -19,10 +19,10 @@ import { describe, it } from 'node:test'
 // writes the user's own.
 process.env['WORKBUDDY_CONNECT_HOME'] = mkdtempSync(join(tmpdir(), 'workbuddy-extension-'))
 
-const extension = (await import('../extension/index.mjs')).default
+const extension = (await import('../model-access-extension/index.mjs')).default
 
 const here = dirname(fileURLToPath(import.meta.url))
-const manifestPath = join(here, '..', 'extension', 'model-access.json')
+const manifestPath = join(here, '..', 'model-access-extension', 'model-access.json')
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
 
 const ID = /^[a-z][a-z0-9-]{0,63}$/u
@@ -84,7 +84,7 @@ describe('manifest', () => {
       for (const entry of Object.values(group)) {
         if (entry.icon === undefined) continue
         assert.match(entry.icon, /^\.\/[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp)$/u)
-        await readFile(join(here, '..', 'extension', entry.icon))
+        await readFile(join(here, '..', 'model-access-extension', entry.icon))
       }
     }
   })

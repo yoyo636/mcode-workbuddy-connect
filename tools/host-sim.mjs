@@ -22,7 +22,7 @@ import { loadSdk } from './sdk.mjs'
 process.env['WORKBUDDY_CONNECT_HOME'] = mkdtempSync(join(tmpdir(), 'workbuddy-sim-'))
 
 const here = dirname(fileURLToPath(import.meta.url))
-const packageDir = join(here, '..', 'extension')
+const packageDir = join(here, '..', 'model-access-extension')
 
 /** Every request the fake upstream received. */
 const received = []

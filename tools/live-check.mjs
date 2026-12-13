@@ -9,8 +9,8 @@
  * Usage: node tools/live-check.mjs
  */
 
-import { WorkBuddyUpstream } from '../extension/lib/upstream.mjs'
-import { REGION_CN, REGION_GLOBAL } from '../extension/lib/protocol.mjs'
+import { WorkBuddyUpstream } from '../model-access-extension/lib/upstream.mjs'
+import { REGION_CN, REGION_GLOBAL } from '../model-access-extension/lib/protocol.mjs'
 
 const upstream = new WorkBuddyUpstream()
 

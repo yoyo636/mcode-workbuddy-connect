@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { after, before, describe, it } from 'node:test'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const serverPath = join(here, '..', 'plugin', 'workbuddy-server.mjs')
+const serverPath = join(here, '..', 'workbuddy-server.mjs')
 
 const home = mkdtempSync(join(tmpdir(), 'workbuddy-server-'))
 

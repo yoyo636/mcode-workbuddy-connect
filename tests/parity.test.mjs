@@ -14,8 +14,8 @@ import { fileURLToPath } from 'node:url'
 import { describe, it } from 'node:test'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const extensionLib = join(here, '..', 'extension', 'lib')
-const pluginLib = join(here, '..', 'plugin', 'lib')
+const extensionLib = join(here, '..', 'model-access-extension', 'lib')
+const pluginLib = join(here, '..', 'lib')
 
 /** The modules the plugin owns alone. */
 const pluginOnly = new Set(['checkin.mjs', 'probe.mjs', 'tools.mjs'])

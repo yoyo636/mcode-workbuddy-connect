@@ -4,7 +4,7 @@ import {
   displaySuffix,
   reasoningLevels,
   toModelEntry,
-} from '../extension/lib/catalog.mjs'
+} from '../model-access-extension/lib/catalog.mjs'
 
 describe('display suffix', () => {
   it('shows the rate and the badges', () => {

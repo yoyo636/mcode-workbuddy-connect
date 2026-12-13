@@ -7,7 +7,7 @@ import {
   payloadAfterRefresh,
   payloadFromLogin,
   resolveRegion,
-} from '../extension/lib/credential.mjs'
+} from '../model-access-extension/lib/credential.mjs'
 
 describe('credential documents', () => {
   it('reads the nested cross-tool layout', () => {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { WorkBuddyUpstream } from '../extension/lib/upstream.mjs'
+import { WorkBuddyUpstream } from '../model-access-extension/lib/upstream.mjs'
 
 /** A fetch double that records the calls it received. */
 function recorder(responses) {
