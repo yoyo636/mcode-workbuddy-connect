@@ -74,6 +74,30 @@ keep         /绝对路径/mcode-workbuddy-connect/model-access-extension
 
 消息框上方还有一条状态带：剩余积分、今日签到状态、一个打开面板的按钮。`/workbuddy` 命令也会打开面板。
 
+## 两条接入路径
+
+| 路径 | 依赖 | 适用 |
+|---|---|---|
+| **A. 模型接入扩展** | MiniMax Code 的「模型接入扩展」功能（服务端开关） | 官方支持，模型以扩展身份出现 |
+| **B. 本地代理 + 自定义 provider** | 只需要插件 | 服务端不开 A 时的替代：WorkBuddy 变成 MiniMax Code 的原生 provider |
+
+路径 B 的原理：MiniMax Code 的 provider 表里，任何 `npm: '@ai-sdk/openai-compatible'` 且 `options.baseURL` 指向一个 OpenAI 兼容端点的条目，都会被宿主用 OpenAI 协议直接调用——这和你自己配的 `custom_provider` 是同一条路。
+
+插件的 MCP server 因此在回环端口上起了一个本地代理：
+
+```
+GET  /v1/models           → 上游模型目录（OpenAI 形状）
+POST /v1/chat/completions → 转发到 WorkBuddy，流式原样返回
+GET  /healthz             → 存活与端口
+```
+
+代理再把 provider 条目写进 `~/.minimax/config.yaml`（按行编辑，保留宿主自己的键与注释；宿主读到后会把它迁进 `custom_provider`，和手配的 provider 并列）。
+
+两个细节：
+
+- **端口跟随宿主配置**：宿主接管 provider 后会用自己的状态回写 `config.yaml`，外部改 baseURL 会被回滚，所以代理去监听配置里已经记着的那个端口。
+- **代理随插件活着**：插件的 MCP server 在，代理就在；应用关掉就没了。需要长期在线可以把 `lib/proxy.mjs` 单独跑成守护进程。
+
 ## 每日自动签到
 
 签到由插件自带的 MCP server 定时执行：
