@@ -12,7 +12,7 @@
  */
 
 import { createInterface } from 'node:readline'
-import { TOOLS, answer, runDueCheckins } from './lib/tools.mjs'
+import { TOOLS, answer, runDueCheckins, startProxies } from './lib/tools.mjs'
 
 createInterface({ input: process.stdin }).on('line', (line) => {
   if (!line.trim()) return
@@ -40,6 +40,11 @@ createInterface({ input: process.stdin }).on('line', (line) => {
     error => process.stdout.write(`${JSON.stringify({ jsonrpc: '2.0', id, error: { code: -32603, message: String(error?.message ?? error) } })}\n`),
   )
 })
+
+// The local proxies come up first: the host reads the provider entries when
+// it loads its model table, so they have to be in place before the user picks
+// a model.
+void startProxies()
 
 // A catch-up on start, then a tick every minute.
 setTimeout(() => {
