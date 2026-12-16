@@ -172,3 +172,49 @@ describe('tool calls', () => {
     assert.equal(message.stop_reason, 'tool_use')
   })
 })
+
+describe('the effort the host asks for', () => {
+  it('reads the adaptive effort the host sends', () => {
+    const body = toOpenAiBody({
+      model: 'm',
+      messages: [{ role: 'user', content: 'x' }],
+      thinking: { type: 'adaptive' },
+      output_config: { effort: 'xhigh' },
+    })
+    assert.equal(body.reasoning_effort, 'xhigh')
+  })
+
+  it('turns the host default into the model default', () => {
+    const body = toOpenAiBody({
+      model: 'm',
+      messages: [{ role: 'user', content: 'x' }],
+      thinking: { type: 'adaptive' },
+      output_config: { effort: 'default' },
+    }, { defaultEffort: 'high' })
+    assert.equal(body.reasoning_effort, 'high')
+  })
+
+  it('leaves the request alone when thinking is off', () => {
+    const body = toOpenAiBody({
+      model: 'm',
+      messages: [{ role: 'user', content: 'x' }],
+      thinking: { type: 'disabled' },
+      output_config: { effort: 'high' },
+    })
+    assert.equal('reasoning_effort' in body, false)
+  })
+
+  it('falls back to the model default when the host names no level', () => {
+    const body = toOpenAiBody({ model: 'm', messages: [{ role: 'user', content: 'x' }] }, { defaultEffort: 'high' })
+    assert.equal(body.reasoning_effort, 'high')
+  })
+
+  it('falls back to the model default for an unknown level', () => {
+    const body = toOpenAiBody({
+      model: 'm',
+      messages: [{ role: 'user', content: 'x' }],
+      output_config: { effort: 'turbo' },
+    }, { defaultEffort: 'medium' })
+    assert.equal(body.reasoning_effort, 'medium')
+  })
+})
