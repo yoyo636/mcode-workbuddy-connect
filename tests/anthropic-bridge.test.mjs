@@ -112,3 +112,63 @@ describe('the Anthropic event bridge', () => {
     assert.equal(message.usage.output_tokens, 34)
   })
 })
+
+describe('tool calls', () => {
+  it('turns an assistant tool use back into an OpenAI tool call', () => {
+    const body = toOpenAiBody({
+      model: 'm',
+      messages: [{
+        role: 'assistant',
+        content: [{ type: 'tool_use', id: 'toolu_1', name: 'get_goal', input: { a: 1 } }],
+      }],
+    })
+    assert.equal(body.messages[0].role, 'assistant')
+    assert.equal(body.messages[0].tool_calls[0].id, 'toolu_1')
+    assert.equal(body.messages[0].tool_calls[0].function.name, 'get_goal')
+    assert.equal(body.messages[0].tool_calls[0].function.arguments, '{"a":1}')
+  })
+
+  it('keeps the text of an assistant message that also called a tool', () => {
+    const body = toOpenAiBody({
+      model: 'm',
+      messages: [{
+        role: 'assistant',
+        content: [
+          { type: 'text', text: '我看一下' },
+          { type: 'tool_use', id: 'toolu_2', name: 'get_goal', input: {} },
+        ],
+      }],
+    })
+    assert.equal(body.messages[0].content, '我看一下')
+    assert.equal(body.messages[0].tool_calls[0].function.name, 'get_goal')
+  })
+
+  it('turns the upstream tool call into Anthropic tool use blocks', () => {
+    const bridge = new AnthropicStream('m')
+    const events = bridge.push('data: {"choices":[{"delta":{"tool_calls":[{"id":"call_1","type":"function","function":{"name":"get_goal","arguments":"{}"},"index":0}]}}]}\n\n')
+    assert.match(events, /"type":"tool_use"/)
+    assert.match(events, /"name":"get_goal"/)
+    assert.match(events, /input_json_delta/)
+    const closed = bridge.end()
+    assert.match(closed, /event: content_block_stop/)
+    assert.match(closed, /"stop_reason":"tool_use"/)
+  })
+
+  it('joins the arguments of a tool call that arrives in pieces', () => {
+    const bridge = new AnthropicStream('m')
+    bridge.push('data: {"choices":[{"delta":{"tool_calls":[{"index":0,"id":"c","type":"function","function":{"name":"f","arguments":"{\\"a\\":"}}]}}]}\n\n')
+    const events = bridge.push('data: {"choices":[{"delta":{"tool_calls":[{"index":0,"function":{"arguments":"1}"}}]}}]}\n\n')
+    assert.match(events, /input_json_delta/)
+    assert.match(events, /1\}/)
+  })
+
+  it('carries tool calls into a whole message', () => {
+    const message = toAnthropicMessage({
+      choices: [{ message: { content: '', tool_calls: [{ id: 'c1', function: { name: 'get_goal', arguments: '{"a":1}' } }] }, finish_reason: 'tool_calls' }],
+    }, 'm')
+    assert.equal(message.content[0].type, 'tool_use')
+    assert.equal(message.content[0].name, 'get_goal')
+    assert.deepEqual(message.content[0].input, { a: 1 })
+    assert.equal(message.stop_reason, 'tool_use')
+  })
+})
